@@ -613,113 +613,75 @@ main {
   align-items: center;
 }
 
-/* YouTube Iframe Hiding */
-.yt-hidden-player {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.heardle-visualizer {
-  background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
+/* Lyrics Board (לוח השורות) for What's the Song */
+.lyrics-board {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
   margin: 1rem 0;
 }
 
-.visualizer-disc {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #374151 0%, #111827 100%);
-  border: 3px solid var(--border-glass);
+.lyric-line {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 2;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-  cursor: pointer;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
   transition: var(--transition-smooth);
 }
 
-.visualizer-disc:hover {
-  transform: scale(1.05);
-  border-color: var(--primary);
+.lyric-line.locked {
+  opacity: 0.35;
+  border-style: dashed;
+  background: transparent;
 }
 
-.visualizer-disc span {
-  font-size: 3rem;
-  color: white;
+.lyric-line.unlocked {
+  border-color: rgba(139, 92, 246, 0.25);
+  background: rgba(139, 92, 246, 0.04);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.05);
+  animation: slideUp 0.3s ease-out;
 }
 
-.visualizer-waves {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+.lyric-number {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid var(--primary);
-  opacity: 0;
-}
-
-.heardle-visualizer.playing .visualizer-waves {
-  animation: pulseWave 1.5s infinite;
-}
-
-.heardle-visualizer.playing .visualizer-disc {
-  animation: spinDisc 4s linear infinite;
-}
-
-.progress-timeline {
-  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-glass);
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.timeline-bar {
-  height: 12px;
-  background: #1f2937;
-  border-radius: 6px;
-  overflow: hidden;
-  position: relative;
-}
-
-.timeline-progress {
-  height: 100%;
-  background: var(--primary);
-  width: 0;
-  transition: width 0.1s linear;
-}
-
-.timeline-markers {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-
-.timeline-marker {
-  position: absolute;
-  height: 100%;
-  width: 2px;
-  background: rgba(255,255,255,0.15);
-}
-
-.duration-labels {
-  display: flex;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: center;
   font-size: 0.85rem;
+  font-weight: 700;
   color: var(--text-secondary);
+}
+
+.lyric-line.unlocked .lyric-number {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+.lyric-text {
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-primary);
+  direction: ltr; /* English lines read left-to-right */
+  text-align: left;
+  flex: 1;
+}
+
+.lyric-line.locked .lyric-text {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  direction: rtl;
+  text-align: right;
 }
 
 .guesses-list {
@@ -1127,26 +1089,28 @@ main {
     font-size: 0.88rem;
   }
 
-  /* Game 4: Heardle (מה השיר) */
+  /* Game 4: What's the Song (מה השיר) */
   .heardle-wrapper {
     gap: 1rem;
   }
-  .heardle-visualizer {
-    width: 120px;
-    height: 120px;
-    margin: 0.5rem 0;
+  .lyrics-board {
+    gap: 0.5rem;
+    margin: 0.6rem 0;
   }
-  .visualizer-disc {
-    width: 75px;
-    height: 75px;
+  .lyric-line {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    gap: 0.75rem;
   }
-  .visualizer-disc span {
-    font-size: 2.2rem;
+  .lyric-text {
+    font-size: 0.9rem;
   }
-  .timeline-bar {
-    height: 9px;
+  .lyric-line.locked .lyric-text {
+    font-size: 0.8rem;
   }
-  .duration-labels {
+  .lyric-number {
+    width: 20px;
+    height: 20px;
     font-size: 0.75rem;
   }
   .guesses-list {

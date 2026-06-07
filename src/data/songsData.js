@@ -1,71 +1,83 @@
-export const heardleSongs = [
+export const translatedSongs = [
   {
     id: 1,
-    title: "שבט אחים ואחיות",
-    artist: "אמני ישראל",
-    youtubeId: "Wz1PzW3b6wU",
-    startSeconds: 0
+    title: "יום הולדת יש רק פעם בשנה",
+    artist: "אילן ושלומית / עממי",
+    synonyms: ["יום הולדת", "יום הולדת יש רק פעם בשנה", "רק פעם בשנה"],
+    englishLines: [
+      "A birthday happens only once a year",
+      "Only once a year, only once a year",
+      "Chocolate, candies and presents",
+      "And also a blue balloon and a yellow balloon",
+      "We will sing and dance in a circle",
+      "Because today is the happiest day of all"
+    ]
   },
   {
     id: 2,
-    title: "קרן שמש",
-    artist: "בניה ברבי",
-    youtubeId: "NqQn01P_u7A",
-    startSeconds: 15
+    title: "שבט אחים ואחיות",
+    artist: "אמני ישראל",
+    synonyms: ["שבט אחים ואחיות", "שבט אחים"],
+    englishLines: [
+      "Here I was born, here my children were born",
+      "And I built a house with my own two hands",
+      "You are my roots, and I am the landscape",
+      "And even if I am far, I will return in the end",
+      "A tribe of brothers and sisters",
+      "Here we are, staying together"
+    ]
   },
   {
     id: 3,
-    title: "רסיסים",
-    artist: "רביב כנר",
-    youtubeId: "BqW9bXm93I0",
-    startSeconds: 10
+    title: "הללויה",
+    artist: "חלב ודבש",
+    synonyms: ["הללויה"],
+    englishLines: [
+      "Hallelujah to the world, hallelujah everyone will sing",
+      "In one single word, with a heartbeat",
+      "And thanks for everything that was, and everything that has not yet been",
+      "Hallelujah for the day that shines",
+      "For what has already passed, and what is yet to come",
+      "Hallelujah, sing hallelujah"
+    ]
   },
   {
     id: 4,
-    title: "סהרה (לייב)",
-    artist: "טונה",
-    youtubeId: "vB-1N9L3g7o",
-    startSeconds: 5
-  },
-  {
-    id: 5,
     title: "יהיה טוב",
     artist: "יסמין מועלם",
-    youtubeId: "R-9Zc_P9E90",
-    startSeconds: 0
-  },
-  {
-    id: 6,
-    title: "יוניקורן",
-    artist: "נועה קירל",
-    youtubeId: "Z3mI_Zp7N-Q",
-    startSeconds: 8
+    synonyms: ["יהיה טוב"],
+    englishLines: [
+      "Inside the screen it's cold, outside the spring has begun",
+      "And there are nights that the fear sneaks in again",
+      "But everything is changing, everything is temporary anyway",
+      "Writing a song on the side of the road",
+      "In the end it will be good, in the end it will be good",
+      "And the sun will rise again and light up the path"
+    ]
   }
 ];
 
 export const autocompleteSongs = [
+  "יום הולדת יש רק פעם בשנה - אילן ושלומית",
   "שבט אחים ואחיות - אמני ישראל",
+  "הללויה - חלב ודבש",
+  "יהיה טוב - יסמין מועלם",
+  "מכתב לאחי - קובי אפללו",
+  "לשוב הביתה - ישי ריבו",
+  "אלוף העולם - חנן בן ארי",
+  "שבורי לב - חנן בן ארי",
   "קרן שמש - בניה ברבי",
   "רסיסים - רביב כנר",
-  "סהרה (לייב) - טונה",
-  "יהיה טוב - יסמין מועלם",
+  "סהרה - טונה",
   "יוניקורן - נועה קירל",
   "פנתרה - נועה קירל",
-  "אהבה כזו - הפרויקט של עידן רייכל",
-  "לשוב הביתה - ישי ריבו",
-  "מכתב לאחי - קובי אפללו",
   "שני משוגעים - עומר אדם",
   "חברות שלך - עומר אדם",
   "רוזה - יהורם גאון",
-  "הללויה - חלב ודבש",
   "שיר לשלום - להקת הנחל",
   "מחוזקים לעולם - אברהם טל",
   "מיליון דולר - נועה קירל",
   "טודו בום - סטטיק ובן אל",
   "כביש החוף - סטטיק ובן אל",
-  "אלוף העולם - חנן בן ארי",
-  "שבורי לב - חנן בן ארי",
-  "אם תרצי - חנן בן ארי",
-  "ויקיפדיה - חנן בן ארי",
   "שלמים - עידן חביב"
 ];
