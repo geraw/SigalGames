@@ -68,8 +68,14 @@ export function initHeardle(container) {
       showToast("תשובה לא נכונה, נסו שוב!");
     }
 
-    // Clear search bar
-    if (searchInput) searchInput.value = "";
+    // Clear search bar and disable submit button
+    if (searchInput) {
+      searchInput.value = "";
+      const submitBtn = container.querySelector('#heardle-submit');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+    }
 
     // Check game over
     if (guesses.length === 6) {
@@ -231,6 +237,10 @@ export function initHeardle(container) {
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         handleSearchInput(e.target.value);
+        const submitBtn = container.querySelector('#heardle-submit');
+        if (submitBtn) {
+          submitBtn.disabled = !e.target.value.trim();
+        }
       });
 
       searchInput.addEventListener('keydown', (e) => {
