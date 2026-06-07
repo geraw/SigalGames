@@ -11,7 +11,7 @@ export const connectionsPuzzles = [
       {
         category: "עיתונאים ואנשי תקשורת ישראלים",
         difficulty: 1, // Green (Medium)
-        words: ["ויס", "ניר", "סגל", "רביד"]
+        words: ["וייס", "ניר", "סגל", "רביד"]
       },
       {
         category: "אישים וגיבורים בהיסטוריה של ישראל שעל שמם קרויים רחובות",
