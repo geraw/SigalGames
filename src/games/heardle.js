@@ -1,6 +1,21 @@
 // What's the Song (מה השיר) - English translated lyrics guessing game
-import { translatedSongs, autocompleteSongs } from '../data/songsData.js';
+import { translatedSongs } from '../data/songsData.js';
 import { showToast, showGameOverModal } from '../main.js';
+
+function cleanHebrew(str) {
+  return str
+    .replace(/[-"'/.,?!#@()]/g, '')
+    .replace(/\s+/g, '')
+    .replace(/יי/g, 'י')
+    .replace(/וו/g, 'ו')
+    .replace(/ך/g, 'כ')
+    .replace(/ם/g, 'מ')
+    .replace(/ן/g, 'נ')
+    .replace(/ף/g, 'פ')
+    .replace(/ץ/g, 'צ')
+    .trim()
+    .toLowerCase();
+}
 
 export function initHeardle(container) {
   let activeSongIndex = 0;
@@ -21,7 +36,7 @@ export function initHeardle(container) {
     const guessText = isSkip ? "דילוג" : (searchInput ? searchInput.value.trim() : "");
 
     if (!isSkip && !guessText) {
-      showToast("אנא בחרו שיר מהרשימה");
+      showToast("אנא הקלידו את שם השיר");
       return;
     }
 
@@ -31,11 +46,11 @@ export function initHeardle(container) {
     if (isSkip) {
       state = "skipped";
     } else {
-      // Normalize comparison (check if guess matches any synonym or contains the title)
-      const normGuess = guessText.toLowerCase();
-      const isCorrect = currentSong.synonyms.some(syn => 
-        normGuess.includes(syn.toLowerCase())
-      ) || normGuess.includes(currentSong.title.toLowerCase());
+      const cleanGuess = cleanHebrew(guessText);
+      const isCorrect = currentSong.synonyms.some(syn => {
+        const cleanSyn = cleanHebrew(syn);
+        return cleanGuess === cleanSyn || (cleanGuess.length >= 4 && (cleanGuess.includes(cleanSyn) || cleanSyn.includes(cleanGuess)));
+      }) || cleanGuess === cleanHebrew(currentSong.title) || (cleanGuess.length >= 4 && (cleanGuess.includes(cleanHebrew(currentSong.title)) || cleanHebrew(currentSong.title).includes(cleanGuess)));
       
       if (isCorrect) {
         state = "correct";
@@ -94,42 +109,7 @@ export function initHeardle(container) {
     }
   }
 
-  function handleSearchInput(value) {
-    const dropdown = container.querySelector('#autocomplete-dropdown');
-    if (!dropdown) return;
 
-    const term = value.trim().toLowerCase();
-    if (!term) {
-      dropdown.innerHTML = '';
-      dropdown.classList.add('hidden');
-      return;
-    }
-
-    const matches = autocompleteSongs.filter(song => 
-      song.toLowerCase().includes(term)
-    );
-
-    if (matches.length > 0) {
-      dropdown.innerHTML = matches.map(match => `
-        <div class="dropdown-item" data-value="${match}">${match}</div>
-      `).join('');
-      dropdown.classList.remove('hidden');
-
-      // Add click listeners to items
-      dropdown.querySelectorAll('.dropdown-item').forEach(item => {
-        item.addEventListener('click', () => {
-          const val = item.getAttribute('data-value');
-          container.querySelector('#song-search-input').value = val;
-          dropdown.innerHTML = '';
-          dropdown.classList.add('hidden');
-          container.querySelector('#heardle-submit').disabled = false;
-        });
-      });
-    } else {
-      dropdown.innerHTML = '';
-      dropdown.classList.add('hidden');
-    }
-  }
 
   function render() {
     const currentSong = translatedSongs[activeSongIndex];
@@ -211,10 +191,9 @@ export function initHeardle(container) {
         ${!isGameOver ? `
           <div class="heardle-search-box">
             <div class="search-input-wrapper">
-              <input type="text" id="song-search-input" placeholder="הקלידו שם שיר עברי..." autocomplete="off">
+              <input type="text" id="song-search-input" placeholder="הקלידו את שם השיר..." autocomplete="off">
               <span class="material-symbols-outlined">search</span>
             </div>
-            <div id="autocomplete-dropdown" class="autocomplete-dropdown hidden"></div>
           </div>
 
           <div class="connections-controls">
@@ -232,11 +211,10 @@ export function initHeardle(container) {
       loadSong(parseInt(e.target.value));
     });
 
-    // Autocomplete input logic
+    // Search input logic
     const searchInput = container.querySelector('#song-search-input');
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
-        handleSearchInput(e.target.value);
         const submitBtn = container.querySelector('#heardle-submit');
         if (submitBtn) {
           submitBtn.disabled = !e.target.value.trim();
