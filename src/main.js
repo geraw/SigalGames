@@ -140,6 +140,9 @@ export function showToast(message, duration = 3000) {
     container = document.createElement('div');
     container.className = 'toast-container';
     document.body.appendChild(container);
+  } else {
+    // Clear any existing toasts so they replace each other instantly
+    container.innerHTML = '';
   }
   
   const toast = document.createElement('div');
