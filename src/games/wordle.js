@@ -31,8 +31,7 @@ export function initWordle(container) {
   };
 
   function startNewGame() {
-    const randomIndex = Math.floor(Math.random() * targetWords.length);
-    secretWord = targetWords[randomIndex];
+    secretWord = "נכדים";
     guesses = [];
     currentGuess = "";
     isGameOver = false;
@@ -77,8 +76,13 @@ export function initWordle(container) {
     // Normalize word ending for the typed guess (e.g. mapping last letter to final letter if applicable)
     const normalizedGuess = normalizeHebrewWord(currentGuess);
     
-    // Accept any 5-letter Hebrew input, but give a gentle warning if it is not in our secret pool
-    // (This prevents users from getting stuck due to missing words in dictionary)
+    // Enforce dictionary check
+    if (!targetWords.includes(normalizedGuess)) {
+      showToast("המילה אינה במילון");
+      shakeActiveRow();
+      return;
+    }
+    
     guesses.push(normalizedGuess);
     
     // Calculate statuses for keyboard and tiles
